@@ -9,13 +9,13 @@ Request the policy matrix, named policy implementations, role fixtures and autho
 | Check | Required outcome | Acceptance evidence |
 | --- | --- | --- |
 | C03.1 | Require server-side authorisation for protected actions and deny unassigned permissions. | Permission tests pair each approved action with an explicit denial case. Hiding a button supplies no server evidence. |
-| C03.2 | Bind access to the correct owner or tenant using trusted identity context. | Two synthetic tenants have independent records. Existing tests establish isolation and preserve authorised sharing. |
+| C03.2 | Bind access to the correct resource owner or tenant using trusted identity context. | Two synthetic tenants have independent records. Existing tests establish isolation and preserve authorised sharing. |
 | C03.3 | Apply equivalent policy to reads, updates, lists, exports and queued actions. | Coverage maps each relevant journey to a policy decision. A detail-page test alone cannot support an export claim. |
 | C03.4 | Apply account suspension and role changes within the agreed period. | Revocation results include cached decisions and existing sessions. Unaffected users retain normal access. |
 
 ## Decision criteria
 
-- **Personal and shared records.** Ownership alone cannot explain delegated access. Match the role matrix to the documented sharing scope and expiry.
+- **Personal and shared records.** Record ownership alone cannot explain delegated access. Match the role matrix to the documented sharing scope and expiry.
 - **Tenant membership.** A successful sign-in establishes identity only. Request a result for each permitted tenant role and the corresponding isolation decision.
 - **Exports and queues.** An export can outlive the original request. Record which identity the worker uses and when the policy requires a fresh permission decision.
 

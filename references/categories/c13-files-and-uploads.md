@@ -10,7 +10,7 @@ Request file policies, transformation contracts, download authorisation rules an
 | --- | --- | --- |
 | C13.1 | Limit accepted file types and sizes using server-side checks suited to actual content. | Approved samples remain usable. Contract tests cover unsupported formats and size boundaries. |
 | C13.2 | Keep untrusted uploads isolated from executable application content and restrict processing resources. | Storage design and processing records demonstrate controlled publication and bounded work. |
-| C13.3 | Apply owner or tenant permissions to originals, previews and downloads. | Access tests cover derived files and the expiry policy for delegated download links. |
+| C13.3 | Apply file or tenant permissions to originals, previews and downloads. | Access tests cover derived files and the expiry policy for delegated download links. |
 | C13.4 | Remove temporary objects and derived copies according to retention rules. | A dated lifecycle result includes abandoned uploads and confirms any justified retention exceptions. |
 
 ## Decision criteria

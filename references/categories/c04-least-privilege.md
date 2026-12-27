@@ -8,7 +8,7 @@ Request role definitions, effective grant summaries, workload responsibility rec
 
 | Check | Required outcome | Acceptance evidence |
 | --- | --- | --- |
-| C04.1 | Map permissions to required tasks and scope data access to the relevant environment. | An approved role matrix matches effective grants. Document exceptions with owners and expiry dates. |
+| C04.1 | Map permissions to required tasks and scope data access to the relevant environment. | An approved role matrix matches effective grants. Record who approved each exception and when it expires. |
 | C04.2 | Separate application database rights from migration and administrative rights. | Routine read and write workflows succeed with their intended roles. Migration capabilities are independently controlled. |
 | C04.3 | Limit CI and service identities to required resources and operations. | Build and release evidence separates signing, deployment and ordinary test permissions. |
 | C04.4 | Review temporary and privileged access and remove stale grants. | An access review shows how elevated access ends and how emergency actions are recorded. |

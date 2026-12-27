@@ -15,9 +15,9 @@ Request workflow diagrams, approval limits, separation-of-duties policy and exis
 
 ## Decision criteria
 
-- **Approvals.** Match approval to the precise amount, payee and currency. Confirm which changes require a fresh decision under the owner’s rules.
+- **Approvals.** Match approval to the precise amount, payee and currency. Confirm which changes require a fresh decision under the transaction policy.
 - **Retries.** Compare order history with the final ledger or provider outcome. Count completed effects separately from attempts.
-- **Partial completion.** For a payment accepted before fulfilment fails, request the documented reconciliation owner and a completed recovery example.
+- **Partial completion.** For a payment accepted before fulfilment fails, identify who reconciles the payment and request a completed recovery example.
 
 Related categories include [C03](c03-access-control.md), [C12](c12-services-and-webhooks.md), [C15](c15-failure-handling.md).
 

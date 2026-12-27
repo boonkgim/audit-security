@@ -4,7 +4,7 @@ Assess event creation, collection, alert delivery and operator response separate
 
 **Evidence to request**
 
-Request the event catalogue, redaction policy, alert ownership and sanitised evidence from an approved exercise. Exclude raw logs.
+Request the event catalogue, redaction policy, alert recipients and sanitised evidence from an approved exercise. Exclude raw logs.
 
 | Check | Required outcome | Acceptance evidence |
 | --- | --- | --- |

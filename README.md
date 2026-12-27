@@ -1,6 +1,6 @@
 # audit-security
 
-An MIT-licensed agent skill for website, web app and API owners. Turn security controls, implementation evidence and test results into an ordered plan for your developer or AI agent.
+An MIT-licensed agent skill for reviewing websites, web apps and APIs. Turn security controls, implementation evidence and test results into an ordered plan for your developer or AI agent.
 
 A passing test shows your app logs a customer data export. Does the right person receive the alert in production? The report separates those two claims.
 
@@ -24,7 +24,7 @@ Start a new session in the project. The skill has no runtime dependencies or exe
 
 ## Run
 
-> Use audit-security to review this web app. Give me an owner summary, evidence for each control and a step-by-step implementation plan. Preserve existing behaviour and wait for approval.
+> Use audit-security to review this web app. Include an executive summary, security findings, a prioritised implementation plan, verification and regression tests, and decisions requiring my approval. Preserve existing behaviour and wait for approval.
 
 For a focused review, try this prompt.
 
@@ -39,7 +39,7 @@ For a narrower review, name a journey or control. To check progress, include an 
 - 64 checks in [16 control areas](references/controls.md) covering application logic, access, data protection, infrastructure, monitoring and recovery.
 - One reference per category, with scope, evidence requests, decision criteria and acceptance examples.
 - A [report with an example](references/report.md) separating confirmed gaps from missing evidence.
-- Prioritised tasks with prerequisites, acceptance criteria, regression checks and decisions for the owner.
+- Prioritised tasks with prerequisites, acceptance criteria, regression checks and decisions requiring your approval.
 
 ## Scope and privacy
 
