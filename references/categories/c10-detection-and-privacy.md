@@ -13,4 +13,12 @@ Request the event catalogue, redaction policy, alert ownership and sanitised evi
 | C10.3 | Route actionable alerts to an accountable recipient within the agreed response window. | Dated delivery and acknowledgement evidence links a representative event to the correct environment and recipient role. |
 | C10.4 | Protect telemetry access and integrity. Define retention and collector outage handling. | Policy records cover authorised readers, expiration and notification if collection stops. |
 
+## Decision criteria
+
+- **Event creation.** A test that records a bulk export supports instrumentation only. Keep collection, delivery and acknowledgement separate.
+- **Privacy.** A redacted application event may be copied to traces or analytics. Request synthetic output summaries for each destination.
+- **Responsiveness.** Compare event, delivery and acknowledgement times against the agreed window. If the exercise covers staging only, request production evidence separately.
+
+Related categories include [C15](c15-failure-handling.md), [C16](c16-recovery-and-retention.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)

@@ -1,6 +1,6 @@
 # C09 · Data protection
 
-Separate password verification from reversible protection of business data. Use the [storage decisions](../storage.md) even when authentication is outsourced.
+Separate password verification from reversible protection of business data. For outsourced sign-in, request a dated attestation covering the relevant provider service and policy.
 
 **Evidence to request**
 
@@ -12,5 +12,17 @@ Request the classification register, provider policies, password library setting
 | C09.2 | Protect sensitive traffic with authenticated encrypted transport across documented trust boundaries. | Deployment evidence covers relevant client, service and provider connections, including certificate verification and renewal ownership. |
 | C09.3 | Protect classified data in storage, replicas, exports and backups according to its risk. | Map each copy to a protection policy and authorised readers. Disk encryption alone cannot establish application-level restrictions. |
 | C09.4 | Separate key permissions from data access and plan for rotation and recovery. | A dated rotation or restoration record shows existing protected records remain usable and prior access is retired according to policy. |
+
+## Decision criteria
+
+| Credential | Protection decision | Acceptance evidence |
+| --- | --- | --- |
+| Locally verified passwords | Use a dedicated password library with a unique random salt per password and a tunable work factor. Prefer Argon2id where supported. Plaintext, reversible encryption and a fast digest alone are unsuitable for password verification. | Record algorithm, policy, configured parameters, library version and evidence of rehash on successful sign-in for legacy records. Existing synthetic tests should cover normal sign-in and reset. |
+
+Treat existing records and new writes separately. Plan library-supported upgrades at successful sign-in or an approved reset for incompatible records. Never propose restoring plaintext as rollback.
+
+Use current project and provider requirements. The [OWASP password guide](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) lists an Argon2id baseline of 19 MiB, two iterations and one lane. Record the chosen profile and measured service capacity. Consider documented alternatives for regulated or legacy environments.
+
+Related categories include [C02](c02-secrets-and-tokens.md), [C16](c16-recovery-and-retention.md).
 
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)

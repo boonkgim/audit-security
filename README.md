@@ -37,7 +37,7 @@ For a narrower review, name a journey or control. To check progress, include an 
 ## What you get
 
 - 64 checks in [16 control areas](references/controls.md) covering application logic, access, data protection, infrastructure, monitoring and recovery.
-- [Storage decisions](references/storage.md) for passwords, one-time codes, session tokens, API keys, refresh tokens and signing keys.
+- One reference per category, with scope, evidence requests, decision criteria and acceptance examples.
 - A [report with an example](references/report.md) separating confirmed gaps from missing evidence.
 - Prioritised tasks with prerequisites, acceptance criteria, regression checks and decisions for the owner.
 

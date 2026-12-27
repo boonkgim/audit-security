@@ -2,7 +2,7 @@
 
 Choose evidence relevant to the product. For a static website, identify which forms, accounts or payments a provider operates. For a web app, separate customer, staff and service responsibilities. For an API, document caller identity and data boundaries. An outsourced control still needs an owner.
 
-Each category has four numbered checks. Use those checks for decisions. The index only routes the work. For credential reviews include [storage decisions](storage.md).
+Each category has four numbered checks. Use those checks for decisions. The index only routes the work. For credential storage, route service secrets and API keys to C02, sign-in and recovery tokens to C06, and password hashing to C09. Related categories identify shared decisions. Keep the original check IDs when combining evidence.
 
 | ID | Category reference | Related decisions |
 | --- | --- | --- |

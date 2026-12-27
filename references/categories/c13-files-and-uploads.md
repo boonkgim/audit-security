@@ -13,4 +13,12 @@ Request file policies, transformation contracts, download authorisation rules an
 | C13.3 | Apply owner or tenant permissions to originals, previews and downloads. | Access tests cover derived files and the expiry policy for delegated download links. |
 | C13.4 | Remove temporary objects and derived copies according to retention rules. | A dated lifecycle result includes abandoned uploads and confirms any justified retention exceptions. |
 
+## Decision criteria
+
+- **Public and private media.** Separate the access policy for public avatars from the controls for identity documents, including previews.
+- **Processing.** Size limits on the original upload do not establish bounds on conversion. Request processing limits and outcomes for supported file formats.
+- **Deletion.** An absent database row cannot establish removal of thumbnails or temporary copies. Request an object lifecycle summary for each relevant store.
+
+Related categories include [C03](c03-access-control.md), [C16](c16-recovery-and-retention.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)

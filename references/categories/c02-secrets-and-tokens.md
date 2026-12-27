@@ -1,6 +1,6 @@
 # C02 · Secrets and tokens
 
-Classify every declared credential by purpose, issuer and whether the original value is needed later. Apply the [storage decisions](../storage.md) separately to each class. Password verification belongs to C09.
+Classify each credential by issuer, purpose, entropy source, retrieval need, storage method, lifetime and revocation owner. A field name alone cannot establish how values are stored. Account for copies in queues, caches, logs, exports and backups.
 
 **Evidence to request**
 
@@ -12,5 +12,17 @@ Request redacted credential inventories, provider contracts, storage schemas, ro
 | C02.2 | Keep a verifier for high-entropy opaque tokens used only for equality checks. Never retain raw tokens unnecessarily. | Synthetic issuance and verification tests establish one-time display, verifier-only persistence, successful validation and revocation. |
 | C02.3 | Protect retrievable credentials with managed encryption and separate key access. | Only the intended workload can retrieve an outbound credential. The approved integration still operates after rotation. |
 | C02.4 | Define owner, expiry or rotation policy, emergency revocation and retirement for each class. | A dated drill or provider record confirms replacement works and retired credentials cease to work within the agreed window. |
+
+## Decision criteria
+
+| Credential | Protection decision | Acceptance evidence |
+| --- | --- | --- |
+| Customer API key issued by this app | When the server only verifies a high-entropy key, show it once and retain a verifier plus safe identifier, scope and revocation state. | Test records demonstrate verification without recovering the original secret, independent revocation and uninterrupted operation of other keys. |
+| OAuth refresh token or vendor key used by this app as a client | The client must present the original value to the provider. Use a secret manager or authenticated encryption with keys managed separately and workload-scoped access. A digest cannot replace the credential. | Provider and workload evidence supports retrieval, renewal, rotation and revocation without plaintext in logs or exports. |
+| MFA authenticator seed or signing key | Use a protected key service or equivalent encrypted storage with tightly scoped use. Separate public verification material from private signing material. | Document who can use or export the key, how replacement works and how recovery is approved. |
+
+For issued keys, plan replacement, client transition and revocation. For retrievable credentials, plan protected storage, scoped access and rotation. Escalate suspected disclosure to the incident owner without copying any secret.
+
+Related categories include [C06](c06-accounts-and-sessions.md), [C09](c09-data-protection.md), [C10](c10-detection-and-privacy.md).
 
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)

@@ -13,4 +13,12 @@ Request versioned inventories, lockfiles, build records, approved advisory summa
 | C08.3 | Assign remediation dates and owners to applicable advisory records. | An existing ticket links the affected release to a tested update or an approved, expiring exception. |
 | C08.4 | Verify release provenance and preserve rollback capability. | The release record ties the deployed artefact to reviewed source and successful tests. Rollback targets an approved version. |
 
+## Decision criteria
+
+- **Release identity.** A lockfile describes resolved inputs. Require an artefact or inventory record tied to the release before describing the deployed version.
+- **Advisory decisions.** Separate a recorded advisory from an owner-confirmed applicable issue. Capture the decision, affected release, owner and review date.
+- **Patch completion.** A merged update proves source progress. Look for passing compatibility results and release evidence before closing the deployment task.
+
+Related categories include [C04](c04-least-privilege.md), [C07](c07-production-configuration.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html)

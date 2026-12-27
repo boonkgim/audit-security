@@ -13,4 +13,12 @@ Request error contracts, fallback decisions and sanitised failure and recovery t
 | C15.3 | Bound retries and preserve consistent state when operations fail. | A failure-case test confirms rollback, safe resumption or explicit reconciliation without duplicate effects. |
 | C15.4 | Provide operators with safe diagnostics and a recovery owner. | A sanitised exercise links an error to the right support workflow without disclosing customer details. |
 
+## Decision criteria
+
+- **Dependency outage.** Record which operations must stop and which may continue under the approved fallback policy. Ask for evidence of both interruption and recovery.
+- **Partial writes.** A user-facing error does not establish rollback. Request the resulting state and how pending work is reconciled.
+- **Customer support.** Confirm that a safe reference lets support correlate the event without asking the customer for secrets.
+
+Related categories include [C10](c10-detection-and-privacy.md), [C14](c14-business-transactions.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html)

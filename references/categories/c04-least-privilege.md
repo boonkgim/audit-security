@@ -13,4 +13,12 @@ Request role definitions, effective grant summaries, workload responsibility rec
 | C04.3 | Limit CI and service identities to required resources and operations. | Build and release evidence separates signing, deployment and ordinary test permissions. |
 | C04.4 | Review temporary and privileged access and remove stale grants. | An access review shows how elevated access ends and how emergency actions are recorded. |
 
+## Decision criteria
+
+- **Runtime and migrations.** A combined deployment role says little about the live process. Compare separate effective grant summaries for schema changes and routine application work.
+- **Service identities.** For a reporting job, tie each granted data scope to an approved report and identify who can authorise changes.
+- **Temporary access.** A time limit in a request needs a matching removal record. Keep emergency access accountable without delaying the approved recovery procedure.
+
+Related categories include [C03](c03-access-control.md), [C07](c07-production-configuration.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)

@@ -13,4 +13,12 @@ Request workflow diagrams, approval limits, separation-of-duties policy and exis
 | C14.3 | Make retries and concurrent processing consistent with business invariants. | Existing retry and concurrency test results show one intended effect and an accurate final balance. |
 | C14.4 | Reconcile partial outcomes with external providers. | A documented reconciliation case records responsibility, final state and customer notification without duplicate fulfilment. |
 
+## Decision criteria
+
+- **Approvals.** Match approval to the precise amount, payee and currency. Confirm which changes require a fresh decision under the owner’s rules.
+- **Retries.** Compare order history with the final ledger or provider outcome. Count completed effects separately from attempts.
+- **Partial completion.** For a payment accepted before fulfilment fails, request the documented reconciliation owner and a completed recovery example.
+
+Related categories include [C03](c03-access-control.md), [C12](c12-services-and-webhooks.md), [C15](c15-failure-handling.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html)

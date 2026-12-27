@@ -13,4 +13,12 @@ Request retention schedules, recovery objectives, backup access policy, dated re
 | C16.3 | Apply retention and deletion policy to active data, exports, replicas and restored copies. | Lifecycle records show how deletions survive restoration while respecting documented holds. |
 | C16.4 | Assign incident ownership, communication decisions and escalation paths. | A dated exercise shows who assessed impact, made escalation decisions and followed up on outstanding actions. |
 
+## Decision criteria
+
+- **Recovery time.** Compare measured service restoration time with the target. A successful backup job is insufficient evidence of a usable restore.
+- **Data loss.** Compare the last recovered business record with the exercise cut-off and agreed recovery point objective. Assess this separately from elapsed restore time.
+- **Retention.** Document how a restore reapplies deletions and legal holds. Keep exceptions linked to their owner and review date.
+
+Related categories include [C09](c09-data-protection.md), [C10](c10-detection-and-privacy.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html)

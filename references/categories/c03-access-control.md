@@ -13,4 +13,12 @@ Request the policy matrix, named policy implementations, role fixtures and autho
 | C03.3 | Apply equivalent policy to reads, updates, lists, exports and queued actions. | Coverage maps each relevant journey to a policy decision. A detail-page test alone cannot support an export claim. |
 | C03.4 | Apply account suspension and role changes within the agreed period. | Revocation results include cached decisions and existing sessions. Unaffected users retain normal access. |
 
+## Decision criteria
+
+- **Personal and shared records.** Ownership alone cannot explain delegated access. Match the role matrix to the documented sharing scope and expiry.
+- **Tenant membership.** A successful sign-in establishes identity only. Request a result for each permitted tenant role and the corresponding isolation decision.
+- **Exports and queues.** An export can outlive the original request. Record which identity the worker uses and when the policy requires a fresh permission decision.
+
+Related categories include [C04](c04-least-privilege.md), [C05](c05-api-data-minimisation.md), [C14](c14-business-transactions.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)

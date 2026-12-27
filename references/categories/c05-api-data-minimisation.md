@@ -13,4 +13,12 @@ Request response schemas, field-level policies and sanitised contract tests for 
 | C05.3 | Apply equivalent field restrictions to related objects and exports. | A role-specific export fixture includes only its approved columns and related fields. |
 | C05.4 | Keep personalised responses isolated across accounts and caches. | Documented cache policy and delivery tests establish the intended audience for each representation. |
 
+## Decision criteria
+
+- **Masked fields.** A masked screen cannot establish a minimal API response. Request the approved response contract and a synthetic result for the same role.
+- **Nested objects.** A customer summary and its embedded billing contact may have different audiences. Review the permitted fields for both.
+- **Shared caches.** A public product response and a personalised price response need separate delivery evidence. Record which cache layer each result covers.
+
+Related categories include [C03](c03-access-control.md), [C10](c10-detection-and-privacy.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)

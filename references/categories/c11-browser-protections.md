@@ -13,4 +13,12 @@ Request browser session design, response policy templates and existing browser i
 | C11.3 | Restrict credentialed cross-origin access to explicitly trusted origins. | Effective policy matches the approved origin list, methods and credentials for each environment. |
 | C11.4 | Define script and framing policies suitable for the site. | Evidence distinguishes enforced policies from report-only settings. Required embedded content and accessible workflows continue to function. |
 
+## Decision criteria
+
+- **Browser credentials.** Distinguish cookies attached automatically from explicit authorisation headers. Match the CSRF requirement to each authentication flow.
+- **Cross-site sign-in.** Document required identity-provider returns before proposing cookie restrictions. Include sign-in and sign-out regression criteria.
+- **Embedding.** An enforced policy and a report-only policy have different effects. Request deployed policy evidence and an approved embedding result.
+
+Related categories include [C06](c06-accounts-and-sessions.md), [C07](c07-production-configuration.md).
+
 [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
