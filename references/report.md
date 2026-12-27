@@ -31,3 +31,16 @@ C10, bulk exports. A passing staging test records a completed export without per
 
 - C10-1. Operations should provide a dated, sanitised delivery record for the production alert and confirm the on-call owner. This comes first because it may resolve the question without a code change.
 - C10-2. Only if the owner confirms a routing gap, propose the approved notification route. Acceptance requires delivery to the intended recipient without sensitive payloads. Confirm ordinary exports remain unchanged and document how to restore the previous route. Wait for approval.
+
+## Reconcile the review
+
+- Report mode, assigned categories, completed categories, failed or skipped work and exclusions. Reconcile four distinct check IDs per completed category. A full review has 64 checks across 16 categories. A missing reviewer output is incomplete work. A reviewed check without evidence is unverified.
+- Record the requirement source, journey and environment alongside each check ID. Distinguish design, implementation, dated test results and deployment. Cite the most specific safe reference available. If two sources conflict, separate different scopes first. For the same scope, record both and request the evidence that would resolve the conflict.
+- Treat the category guide as a recommended baseline. Identify local policy or an accepted baseline before calling a confirmed gap. Document equivalent controls and their limits. Never infer production coverage from a template, a test name or a provider brand.
+- Join C02, C06 and C09 on credential purpose. Join C03 and C05 on caller and data. Join C10 and C15 on safe diagnostics. Join C12 and C14 on the final business effect. Where reviewers disagree, cite the evidence and record one decision or one unresolved question.
+- Put the most important action first. Use **Immediate** for confirmed ongoing customer harm or an urgent protection failure, **Next release** for material gaps with a defined fix, and **Planned** for lower-impact improvements. Track evidence requests separately with their own urgency. Explain priority using affected users, data sensitivity, scope, existing protections and reversibility.
+- Preserve a compact owner summary even for a large review. Put the full check register after the plan. Group identical decisions only when the evidence, status and scope apply to every listed ID.
+
+### Example of mixed evidence
+
+A provider attestation covers password hashing for hosted sign-in. A client integration needs a retrievable refresh token. A design note says that token is encrypted, but no production attestation is available. Record provider coverage only for the stated sign-in scope. Record token storage design separately from unverified deployment. Request a redacted deployment attestation. Replacing the refresh token with a digest would break renewal.

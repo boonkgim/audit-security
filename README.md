@@ -26,11 +26,18 @@ Start a new session in the project. The skill has no runtime dependencies or exe
 
 > Use audit-security to review this web app. Give me an owner summary, evidence for each control and a step-by-step implementation plan. Preserve existing behaviour and wait for approval.
 
+For a focused review, try this prompt.
+
+> Use audit-security to review password and token storage. Distinguish credentials we only verify from those we must retrieve. Tell me what is confirmed in code, what tests demonstrate and what we still need from our providers.
+
+A full review assigns one read-only subagent to each of 16 categories when your agent supports and permits delegation. Reviewers work in batches when slots are limited. Without delegation, the same checks run sequentially. The lead reviewer reconciles conflicting evidence and combines duplicate tasks.
+
 For a narrower review, name a journey or control. To check progress, include an earlier report and request a comparison.
 
 ## What you get
 
-- [16 control areas](references/controls.md) covering application logic, access, data protection, infrastructure, monitoring and recovery.
+- 64 checks in [16 control areas](references/controls.md) covering application logic, access, data protection, infrastructure, monitoring and recovery.
+- [Storage decisions](references/storage.md) for passwords, one-time codes, session tokens, API keys, refresh tokens and signing keys.
 - A [report with an example](references/report.md) separating confirmed gaps from missing evidence.
 - Prioritised tasks with prerequisites, acceptance criteria, regression checks and decisions for the owner.
 

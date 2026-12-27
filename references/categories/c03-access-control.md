@@ -1,0 +1,16 @@
+# C03 · Access control
+
+Use the documented role × action × resource × tenant matrix. Distinguish sign-in from authorisation. Include background processing on behalf of users.
+
+**Evidence to request**
+
+Request the policy matrix, named policy implementations, role fixtures and authorisation test summaries.
+
+| Check | Required outcome | Acceptance evidence |
+| --- | --- | --- |
+| C03.1 | Require server-side authorisation for protected actions and deny unassigned permissions. | Permission tests pair each approved action with an explicit denial case. Hiding a button supplies no server evidence. |
+| C03.2 | Bind access to the correct owner or tenant using trusted identity context. | Two synthetic tenants have independent records. Existing tests establish isolation and preserve authorised sharing. |
+| C03.3 | Apply equivalent policy to reads, updates, lists, exports and queued actions. | Coverage maps each relevant journey to a policy decision. A detail-page test alone cannot support an export claim. |
+| C03.4 | Apply account suspension and role changes within the agreed period. | Revocation results include cached decisions and existing sessions. Unaffected users retain normal access. |
+
+[OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
