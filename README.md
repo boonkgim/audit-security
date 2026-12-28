@@ -28,7 +28,7 @@ Start a new session in the project. The skill has no runtime dependencies or exe
 
 For a focused review, try this prompt.
 
-> Use audit-security to review password and token storage. Distinguish credentials we only verify from those we must retrieve. Tell me what is confirmed in code, what tests demonstrate and what we still need from our providers.
+> Use audit-security to review how we protect credentials such as passwords, access tokens, refresh tokens and API keys. Distinguish credentials we only verify from those we must retrieve. Tell me what is confirmed in code, what tests demonstrate and what we still need from our providers.
 
 A full review assigns one read-only subagent to each of 16 categories when your agent supports and permits delegation. Reviewers work in batches when slots are limited. Without delegation, the same checks run sequentially. The lead reviewer reconciles conflicting evidence and combines duplicate tasks.
 

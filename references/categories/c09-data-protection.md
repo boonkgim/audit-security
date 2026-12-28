@@ -1,6 +1,6 @@
 # C09 · Data protection
 
-Separate password verification from reversible protection of business data. For outsourced sign-in, request a dated attestation covering the relevant provider service and policy.
+Classify credentials by how the application uses them. Apply C09.1 to passwords verified locally. Coordinate with [C06](c06-accounts-and-sessions.md) for issued access tokens and [C02](c02-secrets-and-tokens.md) for credentials the app must retrieve. For outsourced sign-in, request a dated attestation covering the relevant provider service and policy.
 
 **Evidence to request**
 
